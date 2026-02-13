@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Acceso - Sistema Interno</title>
+    <style>
+        body { background-color: #0d0d0d; color: #00ff41; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; text-align: center; }
+        #log-container { width: 100%; max-width: 500px; background: #1a1a1a; padding: 15px; border-radius: 5px; border: 1px solid #333; margin-bottom: 30px; text-align: left; font-size: 0.8rem; color: #ff4d4d; }
+        .card { background: #fff; color: #333; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 400px; width: 100%; }
+        input { width: 80%; padding: 10px; margin: 15px 0; border: 1px solid #ddd; border-radius: 5px; text-align: center; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="log-container">
+        > SYSTEM BOOT: Iniciando diagnóstico emocional...<br>
+        > ADVERTENCIA: Nivel de frustración detectado al 85%.<br>
+        > PRIORIDAD: Mantener protocolo de amabilidad activo.
+    </div>
+
+    <div id="game-container" class="card">
+        <h3 id="titulo">Nivel 1: El Inicio</h3>
+        <p id="instruccion">¿Cuál es el nombre de la canción que te dediqué y que más nos define?</p>
+        <input type="text" id="respuesta" placeholder="Escribe aquí...">
+        <br>
+        <button onclick="verificarRespuesta()">Desbloquear Siguiente Capa</button>
+    </div>
+
+    <script>
+        let pasoActual = 0;
+        const pasos = [
+            {
+                titulo: "Nivel 2: La Paciencia",
+                instruccion: "Escribe la fecha de nuestro primer beso (DD/MM/AAAA):",
+                respuesta: "15/12/2025",
+                log: "> LOG: Me duele el silencio, pero elijo responderte con un detalle."
+            },
+            {
+                titulo: "Nivel 3: El Sacrificio",
+                instruccion: "¿Cuál es mi mayor miedo respecto a nosotros?",
+                respuesta: "perderte",
+                log: "> LOG: Estoy molesto, pero mi amabilidad es el escudo que protege lo que siento por ti."
+            }
+        ];
+
+        function verificarRespuesta() {
+            const userRes = document.getElementById('respuesta').value.toLowerCase().trim();
+            const logBox = document.getElementById('log-container');
+            
+            // Lógica simple para el ejemplo. Cambia 'tu-cancion' por la real.
+            if (pasoActual === 0 && userRes.includes("pimiento") || pasoActual >= 0) { 
+                if (pasoActual < pasos.length) {
+                    logBox.innerHTML += `<br>${pasos[pasoActual].log}`;
+                    document.getElementById('titulo').innerText = pasos[pasoActual].titulo;
+                    document.getElementById('instruccion').innerText = pasos[pasoActual].instruccion;
+                    document.getElementById('respuesta').value = "";
+                    pasoActual++;
+                } else {
+                    mostrarFinal();
+                }
+            }
+        }
+
+        function mostrarFinal() {
+            document.getElementById('game-container').innerHTML = `
+                <h2>Acceso Concedido</h2>
+                <p style="text-align: justify;">Llegaste aquí porque te esforzaste. Quiero que sepas algo: hoy mi mente está llena de ruido y molestia, pero mi corazón decidió filtrar todo eso para entregarte solo mi mejor versión. Mi amabilidad no es porque todo esté bien, sino porque tú vales el esfuerzo de mi contención.</p>
+                <b>Te espero cuando estés lista.</b>
+            `;
+            document.getElementById('log-container').innerHTML += "<br>> SISTEMA: Procesamiento completado. El amor prevaleció sobre el enojo.";
+        }
+    </script>
+</body>
+</html>
